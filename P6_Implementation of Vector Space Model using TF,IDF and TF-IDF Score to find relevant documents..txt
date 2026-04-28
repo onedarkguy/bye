@@ -1,0 +1,59 @@
+Practical 6: Implementation of Vector Space Model using TF,IDF and TF-IDF Score to find relevant documents.
+Code:
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+print("=============================")
+
+print("All libraries are imported !!!")
+documents = [
+    "data mining is useful for pattern discovery",
+    "machine learning is part of data science",
+    "python is used for machine learning",
+    "data science includes statistics and machine learning",
+    "deep learning is advanced machine learning"
+]
+print("=============================")
+query = ["machine learning data"]
+
+print("Documents :")
+print(documents)
+
+print("Query :")
+print(query)
+vectorizer = TfidfVectorizer()
+tfidf_matrix = vectorizer.fit_transform(documents + query)
+print("=============================")
+
+print("TF-IDF Matrix:")
+print(tfidf_matrix) 
+doc_vectors = tfidf_matrix[:-1]
+query_vector = tfidf_matrix[-1]
+
+print ("===============================")
+print("Document Vectors :")
+print(doc_vectors)
+
+print("Query Vector :")
+print(query_vector)
+similarity_scores = cosine_similarity(query_vector, doc_vectors)
+
+print ("===============================")
+
+print("Similarity Scores :")
+print(similarity_scores)
+results = pd.DataFrame({
+    "Document": documents,
+    "Similarity Score": similarity_scores[0]
+})
+results = results.sort_values(by="Similarity Score", ascending=False)
+
+print("Relevant Documents:\n")
+print(results)
+
+Output:
+ 
+ 
+ 
+ 
+ 

@@ -1,0 +1,69 @@
+Practical 3:Perform spam filtering
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+print("=============================")
+
+messages= [
+    "win money",
+    "free offer",
+    "call now",
+    "hello friend",
+    "how are u",
+    "see you tommorow"
+]
+
+labels = [1,1,1,0,0,0] 
+
+print("================================")
+
+print("Feature:")
+print(messages)
+
+print("Target:")
+print(labels)
+
+print("===========================")
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(messages)
+
+print("Vectorized Data:")
+print(X)
+
+
+
+
+
+print("===========================")
+
+model = MultinomialNB()
+print("Model is created !!!")
+print(model)
+
+model.fit(X, labels)
+print("Model is trained !!!")
+
+print("===========================")
+
+test = ["free money offer", "hello how are you"]
+
+print("Test Data: ")
+print(test)
+
+X_test = vectorizer.transform(test)
+print("Vectorized Test Data:")
+print(X_test)
+
+result = model.predict(X_test)
+
+print("Model testing is done")
+
+print("===========================")
+
+for msg, r in zip(test, result):
+    print(msg, "=>", "Spam" if r == 1 else "Not Spam")
+
+
+

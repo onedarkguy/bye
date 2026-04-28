@@ -1,0 +1,34 @@
+Practical 10:Data Visualization
+Code:
+import pandas as pd
+import matplotlib.pyplot as plt
+data = {
+    "Month" :["Jan","Feb","Mar","Apr","May","Jun"],
+    "Sales" : [12000,15000,18000,17000,20000,22000]
+}
+df = pd.DataFrame(data)
+plt.figure()
+plt.plot(df["Month"], df["Sales"])
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.title("Monthly Sales Trend")
+plt.show()
+
+plt.figure()
+plt.bar(df["Month"], df["Sales"])
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.title("Monthly Sales Comparison")
+plt.show()
+
+plt.figure()
+plt.pie(df["Sales"], labels=df["Month"], autopct='%1.1f%%')
+plt.title("Sales Distribution by Month")
+plt.show()
+
+Output:
+ 
+
+ 
+
+ 

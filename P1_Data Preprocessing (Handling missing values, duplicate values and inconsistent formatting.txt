@@ -1,0 +1,72 @@
+Practical 1: Web Data Preprocessing (Handling missing values, duplicate values and inconsistent formatting)
+Code:
+import pandas as pd
+import numpy as np
+
+print("Data Preprocessing")
+import pandas as pd
+df = pd.read_csv('/content/SampleData (1).csv')
+print("====================================================")
+print("Dataset :")
+print(df)
+
+print(df.info())
+
+print(df.columns)
+
+print(df["Name"])
+
+print("====================================================")
+print(df["Name"].isnull())
+df["Name"].fillna("Bhuvanesh", inplace=True)
+print(df["Name"])
+
+print("====================================================")
+print(df["Name"].isnull())
+print("Dataset before dropping:")
+print(df["Name"])
+
+df.dropna(inplace=True)
+print("Dataset after dropping:")
+print(df["Name"])
+
+print("====================================================")
+print(df["Age"].isnull())
+df["Age"].fillna(df["Age"].mean(), inplace=True)
+print(df["Age"])
+
+
+print("Name column ")
+print(df["Name"])
+
+print(df["Name"].str.lower())
+
+print("Uppercase Names :")
+print(df["Name"].str.upper())
+
+print("====================================================")
+print("Data Set \n")
+print(df["Name"])
+
+df["Name"] = df["Name"].str.strip()
+print(df["Name"])
+
+import pandas as pd
+import numpy as np
+
+print("====================================================")
+
+data = {'value': [1110, 15, 14, 13, 12, 10, 11, 12, 14, 10]}
+df = pd.DataFrame(data)
+print("Dataset :")
+print(df)
+
+Q1 = df['value'].quantile(0.25)
+Q3 = df['value'].quantile(0.75)
+
+IQR = Q3 - Q1
+lower_bound = Q1 - 1.5 * IQR
+upper_bound = Q3 + 1.5 * IQR
+
+outliers = df[(df['value'] < lower_bound) | (df['value'] > upper_bound)]
+print("outliers: \n ", outliers)

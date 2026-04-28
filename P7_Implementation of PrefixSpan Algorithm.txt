@@ -1,0 +1,40 @@
+ Practical 7: Implementation of PrefixSpan Algorithm
+Code:
+sequences = [
+    ['A', 'B', 'C'],
+    ['A', 'C'],
+    ['A', 'B'],
+    ['B', 'C'],
+    ['A', 'B', 'C']
+]
+min_support = 2
+
+def get_frequent_items(seqs, min_support):
+    freq = {}
+
+    for seq in seqs:
+        for item in seq:
+            freq[item] = freq.get(item, 0) + 1
+
+    return {k: v for k, v in freq.items() if v >= min_support}
+
+def prefixspan(prefix, sequences):
+    items = get_frequent_items(sequences, min_support)
+
+    for item in items:
+        new_prefix = prefix + [item]
+        print("Pattern:", new_prefix)
+
+        new_sequences = []
+        for seq in sequences:
+            if item in seq:
+                new_sequences.append(seq[seq.index(item)+1:])
+
+        if new_sequences:
+            prefixspan(new_prefix, new_sequences)
+
+print("Frequent Sequential Patterns:\n")
+prefixspan([], sequences)
+
+Output:
+ 
